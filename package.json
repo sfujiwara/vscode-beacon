@@ -1,0 +1,69 @@
+{
+  "name": "vscode-beacon",
+  "displayName": "Beacon",
+  "description": "Never lose your cursor again — Emacs beacon-inspired fading gradient highlight for VS Code.",
+  "version": "0.1.0",
+  "publisher": "sfujiwara",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "beacon",
+    "emacs",
+    "cursor",
+    "highlight",
+    "navigation"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "beacon.blink",
+        "title": "Beacon: Blink at Cursor"
+      },
+      {
+        "command": "beacon.toggle",
+        "title": "Beacon: Toggle Enabled"
+      }
+    ],
+    "configuration": {
+      "title": "Beacon",
+      "properties": {
+        "beacon.color": {
+          "type": "string",
+          "default": "#ffd700",
+          "description": "Base color of the beacon gradient (hex like #ffd700 or rgb(r, g, b))."
+        },
+        "beacon.duration": {
+          "type": "number",
+          "default": 800,
+          "minimum": 50,
+          "maximum": 5000,
+          "description": "Duration of the fade-out animation in milliseconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/test/*.test.ts",
+    "vscode:prepublish": "npm run package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
