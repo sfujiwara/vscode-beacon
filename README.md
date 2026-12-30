@@ -12,11 +12,19 @@ When switching tabs/split panes or returning to the VS Code window, a fading gra
 
 ### Blinking when returning from Terminal or Sidebar
 
-VS Code's Extension API does not emit focus events when returning from the terminal or sidebar to the same active editor. To blink immediately on your own shortcut, chain `beacon.blink` with VS Code's built-in `runCommands` in `keybindings.json`:
+VS Code's Extension API does not emit focus events when returning from the terminal or sidebar to the same active editor. Beacon therefore bundles keybindings that focus the corresponding editor group (first to eighth) and then blink:
+
+| Key | macOS | Active when |
+| --- | --- | --- |
+| `Ctrl+1` – `Ctrl+8` | `Cmd+1` – `Cmd+8` | Beacon is enabled and focus is outside a text editor |
+
+Otherwise the keys keep their default VS Code behavior. Returning by mouse click or the Command Palette does not trigger this blink.
+
+To use another key, chain `beacon.blink` with VS Code's built-in `runCommands` in `keybindings.json`:
 
 ```json
 {
-  "key": "ctrl+1",
+  "key": "ctrl+0",
   "command": "runCommands",
   "args": {
     "commands": [
@@ -24,7 +32,7 @@ VS Code's Extension API does not emit focus events when returning from the termi
       "beacon.blink"
     ]
   },
-  "when": "terminalFocus || sideBarFocus"
+  "when": "beacon.enabled && !editorTextFocus"
 }
 ```
 

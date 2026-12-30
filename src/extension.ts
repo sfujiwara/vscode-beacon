@@ -137,6 +137,10 @@ class BeaconAnimator implements vscode.Disposable {
 
 export function activate(context: vscode.ExtensionContext): void {
   let enabled = true;
+  // Referenced by the `when` clause of the bundled keybinding.
+  const syncEnabledContext = () =>
+    vscode.commands.executeCommand('setContext', 'beacon.enabled', enabled);
+  void syncEnabledContext();
   let windowFocused = vscode.window.state.focused;
   let lastEditorKey = vscode.window.activeTextEditor
     ? editorKey(vscode.window.activeTextEditor)
@@ -152,6 +156,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
     vscode.commands.registerCommand('beacon.toggle', () => {
       enabled = !enabled;
+      void syncEnabledContext();
       if (!enabled) animator.stop();
       vscode.window.setStatusBarMessage(`Beacon: ${enabled ? 'Enabled' : 'Disabled'}`, 2000);
     }),
